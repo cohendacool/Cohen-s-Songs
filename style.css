@@ -1,0 +1,149 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111111;
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 15px;
+}
+
+#songs {
+    background-color: #222222;
+    width: 100%;
+    height: 500px;
+    border-radius: 12px;
+    padding: 10px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Song buttons */
+
+.song {
+    display: block;
+    flex-shrink: 0;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 18px;
+
+    background-color: #2a2a2a;
+    color: #dddddd;
+
+    border: none;
+    border-left: 4px solid transparent;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.song:hover {
+    background-color: #383838;
+    color: white;
+}
+
+.song:active {
+    background-color: #404040;
+}
+
+.song.selected {
+    background-color: #353535;
+    color: white;
+}
+
+.song.playing {
+    background-color: #253b29;
+    border-left-color: #4caf50;
+    color: #81db85;
+}
+
+/* Scrollbar */
+
+#songs::-webkit-scrollbar {
+    width: 8px;
+}
+
+#songs::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#songs::-webkit-scrollbar-thumb {
+    background-color: #444444;
+    border-radius: 10px;
+}
+
+#songs::-webkit-scrollbar-thumb:hover {
+    background-color: #555555;
+}
+
+/* Controls */
+
+#controls {
+    background-color: #222222;
+    margin-top: 15px;
+    width: 100%;
+    border-radius: 12px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(8px, 4vw, 50px);
+}
+
+#controls button {
+    width: 50px;
+    height: 50px;
+
+    background-color: #303030;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: background-color 0.15s, transform 0.15s;
+}
+
+#controls button:hover {
+    background-color: #444444;
+    transform: translateY(-2px);
+}
+
+#controls button:active {
+    transform: scale(0.95);
+}
+
+#controls button.active {
+    background-color: #4caf50;
+    color: white;
+}
+
+#play {
+    background-color: #eeeeee !important;
+    color: #111111 !important;
+    border-radius: 50% !important;
+}
+
+#play:hover {
+    background-color: #ffffff !important;
+}
